@@ -46,12 +46,19 @@ dependencies = [
   # the tested 48.x major so a rebuild cannot float an untested major (same
   # reasoning as the fastmcp cap above).
   "cryptography>=48.0.1,<49",
-  "dnspython>=2.9.0",
+  "dnspython>=2.9.2",
+  # Transitive via rich-rst; CVE-2026-144965 (local file disclosure in the
+  # HTML/ODT writers) is fixed in docutils 0.23.1.
+  "docutils>=0.23.1",
   # Transitive (google-auth-httplib2) with no direct floor: the midstream
   # sync regenerates requirements.txt with `uv pip compile`, which prefers
   # versions already in the existing output file - without this floor the
   # stale pin stays valid and security fixes never flow downstream.
   "httplib2>=0.32.0",
+  # Transitive via langsmith; CVE-2026-140868 (Proxy-Authorization leaked on
+  # cross-origin redirect) and CVE-2026-142020 (unbounded line buffering)
+  # are both fixed in httpx2 2.18.0.
+  "httpx2>=2.18.0",
   "langgraph-sdk>=0.4.4",
   "mcp>=1.30.0",
   "python-dotenv>=1.2.2",
