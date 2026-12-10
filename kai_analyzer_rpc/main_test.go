@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -296,7 +297,11 @@ func TestVersionString(t *testing.T) {
 // TestVersionFlag builds the real binary with injected build variables and
 // checks that -version prints them without starting the server.
 func TestVersionFlag(t *testing.T) {
-	bin := filepath.Join(t.TempDir(), "kai-analyzer")
+	name := "kai-analyzer"
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	bin := filepath.Join(t.TempDir(), name)
 	build := exec.Command("go", "build",
 		"-ldflags", "-X main.version=v9.9.9 -X main.commit=deadbeef",
 		"-o", bin, ".")
