@@ -61,6 +61,11 @@ dependencies = [
   "httpx2>=2.18.0",
   "langgraph-sdk>=0.4.4",
   "mcp>=1.30.0",
+  # Transitive via langgraph-sdk; orjson 3.12.0 and 3.13.0 carry two
+  # heap-overflow CVEs (2026-120506, 2026-111186) with no fix yet, and the
+  # midstream sync resolves latest-satisfying - cap below the vulnerable
+  # range until a fixed release lands.
+  "orjson>=3.11.5,<3.12",
   "python-dotenv>=1.2.2",
   "python-multipart>=0.0.27",
   "pyjwt>=2.14.0",
