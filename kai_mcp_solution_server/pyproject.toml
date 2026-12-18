@@ -58,16 +58,13 @@ dependencies = [
   # cross-origin redirect) and CVE-2026-142020 (unbounded line buffering)
   # are both fixed in httpx2 2.18.0.
   "httpx2>=2.18.0",
-  "langgraph-sdk>=0.4.4",
+  # langgraph-sdk 0.4.17 and langsmith 0.16.12 serialize with meteorjson
+  # (Trail of Bits' temporary fork) instead of orjson, whose 3.10.6-3.13.0
+  # line is unfixed for CVE-2026-120506 and CVE-2026-111182. The floors
+  # keep the sync from resolving back onto orjson.
+  "langgraph-sdk>=0.4.17",
+  "langsmith>=0.16.12",
   "mcp>=1.30.0",
-  # Transitive via langgraph-sdk, no upper bound, and the midstream sync
-  # resolves latest-satisfying. The cap keeps us below 3.12, where the
-  # compact-serializer overflow (CVE-2026-111186, unfixed) starts; the
-  # 3.11.6 floor picks up the CVE-2025-67221 fix. CVE-2026-120506
-  # (3.10.6-3.13.0) and CVE-2026-111182 (2.0.10-3.13.0) are unfixed at
-  # every version as of 3.13.0, so no cap addresses those - the follow-up
-  # moves the requirers to meteorjson to drop orjson entirely.
-  "orjson>=3.11.6,<3.12",
   "python-dotenv>=1.2.2",
   "python-multipart>=0.0.27",
   "pyjwt>=2.14.0",
